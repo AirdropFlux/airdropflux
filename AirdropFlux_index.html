@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airdrop Flux — Find the Signal</title>
+<meta name="description" content="Airdrop Flux — a clean, evidence-first airdrop tracker.">
+<style>
+:root{--bg:#f5f5ef;--ink:#10110f;--muted:#6d7069;--line:#d7d8d0;--lime:#c9ff38;--card:#fffef9}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{text-decoration:none;color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:rgba(245,245,239,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.12em;font-size:13px}
+.brand img{width:38px;height:38px;border-radius:10px;object-fit:cover;border:1px solid var(--ink)}
+.navlinks{display:flex;gap:10px;align-items:center}.navlinks a{padding:10px 13px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700}
+.hero{padding:78px 0 45px}.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:800;color:var(--muted);text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:clamp(58px,10vw,116px);line-height:.84;letter-spacing:-.07em;margin:18px 0 25px;max-width:850px}
+h1 em{font-weight:400}.intro{max-width:650px;font-size:18px;line-height:1.55;color:#4e514b}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 14px;font-weight:800;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0 70px}
+.card{background:var(--card);border:1px solid var(--line);padding:25px;border-radius:22px;display:flex;flex-direction:column;min-height:270px}
+.tag{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;margin-bottom:22px}.tag.live{color:#577400}.tag.soon{color:#7c5a00}
+.card h2{font-family:Georgia,serif;font-size:34px;line-height:.98;margin:0 0 12px;letter-spacing:-.04em}.card p{color:var(--muted);line-height:1.5;margin:0 0 22px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.meta span{font-size:11px;border:1px solid var(--line);padding:7px 9px;border-radius:8px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--line);padding-top:20px}.btn{background:var(--ink);color:white;padding:12px 16px;border-radius:999px;font-weight:800;font-size:12px}.btn:hover{opacity:.85}
+.note{border-left:4px solid var(--lime);padding:4px 0 4px 14px;margin:28px 0;color:#4d5049;line-height:1.45}
+footer{border-top:1px solid var(--line);padding:28px 0 45px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:700px){.navlinks a:first-child{display:none}.grid{grid-template-columns:1fr}.hero{padding-top:55px}h1{font-size:68px}.card h2{font-size:30px}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><img src="logo.jpg" alt="Airdrop Flux logo"><span>AIRDROP FLUX</span></a>
+<nav class="navlinks"><a href="#airdrops">Airdrops</a><a href="https://x.com/" target="_blank" rel="noopener">X ↗</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">The independent airdrop desk · 001</div>
+<h1>Find the <em>signal.</em></h1>
+<p class="intro">A clean shortlist of active and upcoming token opportunities, built for people who prefer evidence over excitement.</p>
+<div class="note"><strong>Desk note.</strong> Nothing here is a promise or allocation. It is a research starting point — always verify official sources before connecting a wallet.</div>
+</section>
+
+<section id="airdrops">
+<div class="eyebrow">05 opportunities currently on the desk</div>
+<div class="toolbar"><span class="pill">All</span><span class="pill">Active</span><span class="pill">Upcoming</span></div>
+<div class="grid" id="grid"></div>
+</section>
+</main>
+
+<footer class="wrap"><span>AIRDROP FLUX · UPDATED BY HAND</span><span>Research only · Verify official links</span></footer>
+
+<script>
+const AIRDROPS = [
+ {status:"ACTIVE",title:"Project Alpha",desc:"Add a concise description of the opportunity and what users should verify.",tags:["Points","Mainnet"],url:"#"},
+ {status:"UPCOMING",title:"Project Beta",desc:"Add eligibility notes, important dates, and the official source when confirmed.",tags:["Testnet","Early"],url:"#"},
+ {status:"ACTIVE",title:"Project Gamma",desc:"Keep only evidence-backed information here. Avoid guaranteed-return language.",tags:["Quest","Community"],url:"#"},
+ {status:"UPCOMING",title:"Project Delta",desc:"A placeholder ready for your next researched airdrop.",tags:["TBA","Watch"],url:"#"}
+];
+
+const grid=document.getElementById("grid");
+grid.innerHTML=AIRDROPS.map(a=>`<article class="card">
+<div class="tag ${a.status==='ACTIVE'?'live':'soon'}">${a.status}</div>
+<h2>${a.title}</h2><p>${a.desc}</p>
+<div class="meta">${a.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+<div class="cta"><span class="eyebrow">Official source</span><a class="btn" href="${a.url}" target="_blank" rel="noopener">View ↗</a></div>
+</article>`).join("");
+</script>
+</body></html>
